@@ -1,4 +1,4 @@
-name: Kittygram CI/CD
+﻿name: Kittygram CI/CD
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
 
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     services:
       postgres:
@@ -53,7 +53,7 @@ jobs:
         run: python manage.py test
 
   frontend_tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     steps:
       - uses: actions/checkout@v4
@@ -74,7 +74,7 @@ jobs:
           CI: true
 
   build_and_push_to_docker_hub:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     needs:
       - tests
@@ -114,7 +114,7 @@ jobs:
           tags: ${{ secrets.DOCKER_USERNAME }}/kittygram_gateway:latest
 
   send_message:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     needs: build_and_push_to_docker_hub
 
     steps:
@@ -127,4 +127,4 @@ jobs:
             -X POST \
             "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_TO}" \
-            --data-urlencode "text=Kittygram: тесты пройдены, образы успешно загружены на Docker Hub!"
+            --data-urlencode "text=Kittygram: С‚РµСЃС‚С‹ РїСЂРѕР№РґРµРЅС‹, РѕР±СЂР°Р·С‹ СѓСЃРїРµС€РЅРѕ Р·Р°РіСЂСѓР¶РµРЅС‹ РЅР° Docker Hub!"
